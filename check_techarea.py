@@ -56,6 +56,7 @@ def check_techarea(techarea):
         addkey(talist[0])   # add primary keyword
     else:
         print("*** No techarea string: %s", techarea)
+        return('')
     for s in talist:
         if not(s in TechArea_categories):    # check techarea string
             message = message + "Category string error: '%s'\n" % (s)
@@ -75,6 +76,7 @@ def main(csvfile, format_check, techarea_check):
         for row in reader:
             name = row['Package Name']
             if not name:
+                print("*** ERROR package name was NIL in", linecount)
                 continue  # ignore if no name
             linecount += 1
             #print("Name: ", name)
@@ -85,7 +87,14 @@ def main(csvfile, format_check, techarea_check):
                 if (formatmsg != ''):
                     error_count += 1
                     print(name, ": ", formatmsg, end="")
-            ta = row['TechArea']
+            # below are cheching spell for techarea
+            #ta = row['TechArea']
+            ta = row['TechArea1 by shibata']
+            ta2 = row['TechArea2 by shibata']
+  
+            if ta2:
+                ta = ta + "," + ta2
+            #print("****ta=", ta)
             msg = check_techarea(ta)
             if (msg != ''):
                 print(name, ": ",  msg, end="")
